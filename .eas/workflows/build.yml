@@ -12,3 +12,47 @@ jobs:
     params:
       platform: android
       profile: preview
+
+  publish_github:
+    name: Publish GitHub Release
+    needs: [build_android]
+    environment: preview
+    steps:
+      - uses: eas/download_build
+        id: download_build
+        with:
+          build_id: ${{ needs.build_android.outputs.build_id }}
+          extensions: [apk]
+
+      - name: Create GitHub release and upload APK
+        run: |
+          TAG="${{ github.ref_name }}"
+          APK_PATH="${{ steps.download_build.outputs.artifact_path }}"
+          APK_NAME="Tonewise-${TAG}.apk"
+
+          curl --fail-with-body -sS \
+            -X POST \
+            -H "Authorization: Bearer $GH_RELEASE_TOKEN" \
+            -H "Accept: application/vnd.github+json" \
+            -H "Content-Type: application/json" \
+            "https://api.github.com/repos/andrewgajetzki/tonewise/releases" \
+            -d "{\"tag_name\":\"${TAG}\",\"name\":\"Tonewise ${TAG}\",\"generate_release_notes\":true}" \
+            > /tmp/release.json
+
+          RELEASE_ID=$(node -e "
+            const fs = require('fs');
+            const data = JSON.parse(fs.readFileSync('/tmp/release.json', 'utf8'));
+            if (!data.id) {
+              console.error(data);
+              process.exit(1);
+            }
+            console.log(data.id);
+          ")
+
+          curl --fail-with-body -sS \
+            -X POST \
+            -H "Authorization: Bearer $GH_RELEASE_TOKEN" \
+            -H "Accept: application/vnd.github+json" \
+            -H "Content-Type: application/vnd.android.package-archive" \
+            --data-binary "@${APK_PATH}" \
+            "https://uploads.github.com/repos/andrewgajetzki/tonewise/releases/${RELEASE_ID}/assets?name=${APK_NAME}"
