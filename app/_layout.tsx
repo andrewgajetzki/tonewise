@@ -45,6 +45,12 @@ export default function RootLayout() {
                     headerBackTitle: 'Games',
                 }}
             />
+            <Stack.Screen
+                name="games/chord-progression-ear"
+                options={{
+                    headerBackTitle: 'Games',
+                }}
+            />
         </Stack>
     );
 }

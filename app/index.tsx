@@ -20,7 +20,7 @@ export default function HomeScreen() {
 
         <View style={styles.sectionHeader}>
           <Text style={styles.sectionTitle}>Choose a game</Text>
-          <Text style={styles.gameCount}>6 games</Text>
+          <Text style={styles.gameCount}>7 games</Text>
         </View>
 
         <View style={styles.grid}>
@@ -103,6 +103,19 @@ export default function HomeScreen() {
               </View>
             </Pressable>
           </Link>
+          <Link href="/games/chord-progression-ear" asChild>
+            <Pressable style={({ pressed }) => [styles.gameCard, pressed && styles.gameCardPressed]}>
+              <View style={[styles.iconCircle, styles.progressionIconCircle]}>
+                <Ionicons name="git-branch" size={25} color="#17142F" />
+              </View>
+              <Text style={styles.gameTitle}>Progression Ear</Text>
+              <Text style={styles.gameDescription}>Hear common chord patterns</Text>
+              <View style={styles.playRow}>
+                <Text style={styles.playLabel}>PLAY</Text>
+                <Ionicons name="arrow-forward" size={16} color="#7C6DFF" />
+              </View>
+            </Pressable>
+          </Link>
         </View>
       </ScrollView>
     </SafeAreaView>
@@ -137,6 +150,7 @@ const styles = StyleSheet.create({
   modeIconCircle: { backgroundColor: '#FFA7DD' },
   chordIconCircle: { backgroundColor: '#B9F67A' },
   noteReadingIconCircle: { backgroundColor: '#FFD370' },
+  progressionIconCircle: { backgroundColor: '#89DFFF' },
   gameTitle: { color: '#FFFFFF', fontSize: 15, fontWeight: '800', letterSpacing: -0.2 },
   gameDescription: { color: '#BDB9D4', fontSize: 11, lineHeight: 15, marginTop: 5 },
   playRow: { alignItems: 'center', flexDirection: 'row', gap: 5, marginTop: 'auto' },
