@@ -1,13 +1,15 @@
 import { Ionicons } from '@expo/vector-icons';
 import { Link } from 'expo-router';
 import { StatusBar } from 'expo-status-bar';
-import { Pressable, SafeAreaView, StyleSheet, Text, View } from 'react-native';
+import { Dimensions, Pressable, SafeAreaView, ScrollView, StyleSheet, Text, View } from 'react-native';
+
+const GAME_CARD_WIDTH = (Dimensions.get('window').width - 48 - 28) / 3;
 
 export default function HomeScreen() {
   return (
     <SafeAreaView style={styles.safeArea}>
       <StatusBar style="light" />
-      <View style={styles.container}>
+      <ScrollView contentContainerStyle={styles.container} showsVerticalScrollIndicator={false}>
         <View style={styles.hero}>
           <Text style={styles.eyebrow}>TRAIN YOUR EAR</Text>
           <Text style={styles.title}>Tonewise</Text>
@@ -18,7 +20,7 @@ export default function HomeScreen() {
 
         <View style={styles.sectionHeader}>
           <Text style={styles.sectionTitle}>Choose a game</Text>
-          <Text style={styles.gameCount}>2 games</Text>
+          <Text style={styles.gameCount}>3 games</Text>
         </View>
 
         <View style={styles.grid}>
@@ -49,15 +51,28 @@ export default function HomeScreen() {
               </View>
             </Pressable>
           </Link>
+          <Link href="/games/interval-ear-trainer" asChild>
+            <Pressable style={({ pressed }) => [styles.gameCard, pressed && styles.gameCardPressed]}>
+              <View style={[styles.iconCircle, styles.earIconCircle]}>
+                <Ionicons name="ear" size={27} color="#17142F" />
+              </View>
+              <Text style={styles.gameTitle}>Interval Ear</Text>
+              <Text style={styles.gameDescription}>Hear and name intervals</Text>
+              <View style={styles.playRow}>
+                <Text style={styles.playLabel}>PLAY</Text>
+                <Ionicons name="arrow-forward" size={16} color="#7C6DFF" />
+              </View>
+            </Pressable>
+          </Link>
         </View>
-      </View>
+      </ScrollView>
     </SafeAreaView>
   );
 }
 
 const styles = StyleSheet.create({
   safeArea: { flex: 1, backgroundColor: '#17142F' },
-  container: { flex: 1, paddingHorizontal: 24, paddingTop: 30 },
+  container: { paddingBottom: 30, paddingHorizontal: 24, paddingTop: 30 },
   hero: { marginBottom: 42 },
   eyebrow: { color: '#B7B0F4', fontSize: 11, fontWeight: '800', letterSpacing: 1.8, marginBottom: 9 },
   title: { color: '#FFFFFF', fontSize: 42, fontWeight: '800', letterSpacing: -1.2 },
@@ -71,16 +86,17 @@ const styles = StyleSheet.create({
     borderColor: '#39335F',
     borderRadius: 24,
     borderWidth: 1,
-    minHeight: 224,
-    padding: 18,
-    width: '48%',
+    minHeight: 178,
+    padding: 12,
+    width: GAME_CARD_WIDTH,
   },
   gameCardPressed: { opacity: 0.82, transform: [{ scale: 0.98 }] },
-  iconCircle: { alignItems: 'center', backgroundColor: '#B9F67A', borderRadius: 17, flexDirection: 'row', height: 62, justifyContent: 'center', marginBottom: 23, width: 62 },
+  iconCircle: { alignItems: 'center', backgroundColor: '#B9F67A', borderRadius: 14, flexDirection: 'row', height: 50, justifyContent: 'center', marginBottom: 16, width: 50 },
   noteIcon: { marginLeft: -6, marginTop: -1 },
   intervalIconCircle: { backgroundColor: '#FFD370' },
-  gameTitle: { color: '#FFFFFF', fontSize: 22, fontWeight: '800', letterSpacing: -0.3 },
-  gameDescription: { color: '#BDB9D4', fontSize: 14, marginTop: 6 },
+  earIconCircle: { backgroundColor: '#89DFFF' },
+  gameTitle: { color: '#FFFFFF', fontSize: 15, fontWeight: '800', letterSpacing: -0.2 },
+  gameDescription: { color: '#BDB9D4', fontSize: 11, lineHeight: 15, marginTop: 5 },
   playRow: { alignItems: 'center', flexDirection: 'row', gap: 5, marginTop: 'auto' },
   playLabel: { color: '#7C6DFF', fontSize: 12, fontWeight: '800', letterSpacing: 1.2 },
 });
