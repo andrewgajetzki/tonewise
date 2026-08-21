@@ -32,10 +32,6 @@ export default function HomeScreen() {
               </View>
               <Text style={styles.gameTitle}>Music Math</Text>
               <Text style={styles.gameDescription}>Learn notes and semitones</Text>
-              <View style={styles.playRow}>
-                <Text style={styles.playLabel}>PLAY</Text>
-                <Ionicons name="arrow-forward" size={16} color="#7C6DFF" />
-              </View>
             </Pressable>
           </Link>
           <Link href="/games/interval-math" asChild>
@@ -45,10 +41,6 @@ export default function HomeScreen() {
               </View>
               <Text style={styles.gameTitle}>Interval Math</Text>
               <Text style={styles.gameDescription}>Learn intervals and distances</Text>
-              <View style={styles.playRow}>
-                <Text style={styles.playLabel}>PLAY</Text>
-                <Ionicons name="arrow-forward" size={16} color="#7C6DFF" />
-              </View>
             </Pressable>
           </Link>
           <Link href="/games/interval-ear-trainer" asChild>
@@ -58,10 +50,6 @@ export default function HomeScreen() {
               </View>
               <Text style={styles.gameTitle}>Interval Ear</Text>
               <Text style={styles.gameDescription}>Hear and name intervals</Text>
-              <View style={styles.playRow}>
-                <Text style={styles.playLabel}>PLAY</Text>
-                <Ionicons name="arrow-forward" size={16} color="#7C6DFF" />
-              </View>
             </Pressable>
           </Link>
           <Link href="/games/mode-ear-trainer" asChild>
@@ -71,10 +59,6 @@ export default function HomeScreen() {
               </View>
               <Text style={styles.gameTitle}>Mode Ear</Text>
               <Text style={styles.gameDescription}>Hear and identify modes</Text>
-              <View style={styles.playRow}>
-                <Text style={styles.playLabel}>PLAY</Text>
-                <Ionicons name="arrow-forward" size={16} color="#7C6DFF" />
-              </View>
             </Pressable>
           </Link>
           <Link href="/games/chord-ear-trainer" asChild>
@@ -84,10 +68,6 @@ export default function HomeScreen() {
               </View>
               <Text style={styles.gameTitle}>Chord Ear</Text>
               <Text style={styles.gameDescription}>Hear and identify chords</Text>
-              <View style={styles.playRow}>
-                <Text style={styles.playLabel}>PLAY</Text>
-                <Ionicons name="arrow-forward" size={16} color="#7C6DFF" />
-              </View>
             </Pressable>
           </Link>
           <Link href="/games/note-reading" asChild>
@@ -97,10 +77,6 @@ export default function HomeScreen() {
               </View>
               <Text style={styles.gameTitle}>Note Reading</Text>
               <Text style={styles.gameDescription}>Read treble and bass notes</Text>
-              <View style={styles.playRow}>
-                <Text style={styles.playLabel}>PLAY</Text>
-                <Ionicons name="arrow-forward" size={16} color="#7C6DFF" />
-              </View>
             </Pressable>
           </Link>
           <Link href="/games/chord-progression-ear" asChild>
@@ -110,10 +86,6 @@ export default function HomeScreen() {
               </View>
               <Text style={styles.gameTitle}>Progression Ear</Text>
               <Text style={styles.gameDescription}>Hear common chord patterns</Text>
-              <View style={styles.playRow}>
-                <Text style={styles.playLabel}>PLAY</Text>
-                <Ionicons name="arrow-forward" size={16} color="#7C6DFF" />
-              </View>
             </Pressable>
           </Link>
         </View>
@@ -153,6 +125,4 @@ const styles = StyleSheet.create({
   progressionIconCircle: { backgroundColor: '#89DFFF' },
   gameTitle: { color: '#FFFFFF', fontSize: 15, fontWeight: '800', letterSpacing: -0.2 },
   gameDescription: { color: '#BDB9D4', fontSize: 11, lineHeight: 15, marginTop: 5 },
-  playRow: { alignItems: 'center', flexDirection: 'row', gap: 5, marginTop: 'auto' },
-  playLabel: { color: '#7C6DFF', fontSize: 12, fontWeight: '800', letterSpacing: 1.2 },
 });
