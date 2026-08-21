@@ -1,6 +1,14 @@
 # Tonewise
 
-Tonewise is an Expo/React Native app for building music-theory fluency through short, interactive training games.
+  Tonewise is an Expo/React Native app for building music-theory fluency through short, interactive training games.
+
+<img width="300"  alt="Screenshot_20260821_151159_tonewise (1)" src="https://github.com/user-attachments/assets/1c32edee-198f-4d7f-9a2c-7802ec406b05" />
+
+
+<img width="300" alt="Screenshot_20260821_164844_tonewise" src="https://github.com/user-attachments/assets/921b812e-8e83-41e4-90c3-866f2c765023" />
+
+<img width="300" alt="Screenshot_20260821_164840_tonewise" src="https://github.com/user-attachments/assets/51d96689-7337-46a5-afad-bb985deae8b1" />
+
 
 ## Current games
 
