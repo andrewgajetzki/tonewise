@@ -1,6 +1,6 @@
 {
   "expo": {
-    "name": "tonewise",
+    "name": "Tonewise",
     "slug": "tonewise",
     "version": "1.0.0",
     "orientation": "portrait",
@@ -31,7 +31,8 @@
           "backgroundColor": "#1919D8"
         }
       ],
-      "expo-audio"
+      "expo-audio",
+      "expo-asset"
     ],
     "experiments": {
       "typedRoutes": true,
