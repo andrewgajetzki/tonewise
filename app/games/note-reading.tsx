@@ -43,9 +43,9 @@ export default function NoteReadingScreen() {
 }
 
 function Staff({ clef, position }: { clef: Clef; position: number }) {
-  const noteTop = 125 - position * 11;
+  const noteTop = 125 - position * 11 - 10.5;
   const ledgerPositions = position <= -2 ? [-2] : position >= 10 ? [10] : [];
-  return <View style={styles.staffWrap}><Text style={styles.clefSymbol}>{clef === 'treble' ? '𝄞' : '𝄢'}</Text><View style={styles.staff}>{[0, 1, 2, 3, 4].map((line) => <View key={line} style={[styles.staffLine, { top: 37 + line * 22 }]} />)}{ledgerPositions.map((ledgerPosition) => <View key={ledgerPosition} style={[styles.ledgerLine, { top: 125 - ledgerPosition * 11 + 11 }]} />)}<View style={[styles.noteHead, { top: noteTop }]} /><View style={[styles.stem, { top: noteTop - 45, height: 47 }]} /></View></View>;
+  return <View style={styles.staffWrap}><Text style={styles.clefSymbol}>{clef === 'treble' ? '𝄞' : '𝄢'}</Text><View style={styles.staff}>{[0, 1, 2, 3, 4].map((line) => <View key={line} style={[styles.staffLine, { top: 37 + line * 22 }]} />)}{ledgerPositions.map((ledgerPosition) => <View key={ledgerPosition} style={[styles.ledgerLine, { top: 125 - ledgerPosition * 11 }]} />)}<View style={[styles.noteHead, { top: noteTop }]} /><View style={[styles.stem, { top: noteTop - 45, height: 47 }]} /></View></View>;
 }
 
 function NoteSettingsModal({ visible, config, onClose, onApply }: { visible: boolean; config: NoteReadingConfig; onClose: () => void; onApply: (config: NoteReadingConfig) => void }) {
