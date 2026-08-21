@@ -27,6 +27,12 @@ export default function RootLayout() {
                     headerBackTitle: 'Games',
                 }}
             />
+            <Stack.Screen
+                name="games/mode-ear-trainer"
+                options={{
+                    headerBackTitle: 'Games',
+                }}
+            />
         </Stack>
     );
 }
