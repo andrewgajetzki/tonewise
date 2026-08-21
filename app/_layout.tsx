@@ -39,6 +39,12 @@ export default function RootLayout() {
                     headerBackTitle: 'Games',
                 }}
             />
+            <Stack.Screen
+                name="games/note-reading"
+                options={{
+                    headerBackTitle: 'Games',
+                }}
+            />
         </Stack>
     );
 }

@@ -9,6 +9,7 @@ Tonewise is an Expo/React Native app for building music-theory fluency through s
 - **Interval Ear** — hear two ascending synthesized notes and identify their interval. Choose which intervals to practice, replay the notes, and review answered questions from the score tracker.
 - **Mode Ear** — hear an ascending scale and identify its mode. Major, harmonic-minor, and melodic-minor mode families are configurable and enabled by default.
 - **Chord Ear** — hear a root-position chord and identify its quality. Triads and seventh chords are configurable and enabled by default.
+- **Note Reading** — identify notes displayed on treble or bass staff. Both clefs are configurable and enabled by default.
 
 Practice attempts are saved locally on the device. Each record includes its timestamp, module, question, selected answer, correct answer, and result. Music Math and Interval Ear settings are also persisted locally.
 
@@ -44,6 +45,7 @@ app/
     interval-ear-trainer.tsx
     mode-ear-trainer.tsx
     chord-ear-trainer.tsx
+    note-reading.tsx
 lib/
   audio/
     tone.ts                      # Local synthesized WAV tone generation
@@ -57,6 +59,7 @@ lib/
     mode-ear-trainer.ts          # Mode Ear question generation
     chords.ts                    # Chord-quality definitions
     chord-ear-trainer.ts         # Chord Ear question generation
+    note-reading.ts              # Staff-note question generation
   storage/
     *.ts                         # AsyncStorage-backed settings and practice history
 ```
