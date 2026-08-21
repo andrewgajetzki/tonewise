@@ -1,50 +1,58 @@
-# Welcome to your Expo app 👋
+# Tonewise
 
-This is an [Expo](https://expo.dev) project created with [`create-expo-app`](https://www.npmjs.com/package/create-expo-app).
+Tonewise is an Expo/React Native app for building music-theory fluency through short, interactive training games.
 
-## Get started
+## Current games
 
-1. Install dependencies
+- **Music Math** — calculate notes by adding or subtracting semitones or named intervals. Starting note, direction, quantity type, and quantity can each be randomized or configured.
+- **Interval Math** — practice interval names and their semitone distances in both directions.
+- **Interval Ear** — hear two ascending synthesized notes and identify their interval. Choose which intervals to practice, replay the notes, and review answered questions from the score tracker.
 
-   ```bash
-   npm install
-   ```
+Practice attempts are saved locally on the device. Each record includes its timestamp, module, question, selected answer, correct answer, and result. Music Math and Interval Ear settings are also persisted locally.
 
-2. Start the app
+## Development
 
-   ```bash
-   npx expo start
-   ```
-
-In the output, you'll find options to open the app in a
-
-- [development build](https://docs.expo.dev/develop/development-builds/introduction/)
-- [Android emulator](https://docs.expo.dev/workflow/android-studio-emulator/)
-- [iOS simulator](https://docs.expo.dev/workflow/ios-simulator/)
-- [Expo Go](https://expo.dev/go), a limited sandbox for trying out app development with Expo
-
-You can start developing by editing the files inside the **app** directory. This project uses [file-based routing](https://docs.expo.dev/router/introduction).
-
-## Get a fresh project
-
-When you're ready, run:
+Install dependencies and start the development server:
 
 ```bash
-npm run reset-project
+npm install
+npx expo start
 ```
 
-This command will move the starter code to the **app-example** directory and create a blank **app** directory where you can start developing.
+Useful scripts:
 
-## Learn more
+```bash
+npm run android
+npm run ios
+npm run web
+npm run lint
+```
 
-To learn more about developing your project with Expo, look at the following resources:
+Interval Ear uses `expo-audio` and `expo-file-system` to synthesize and cache WAV tones locally. After changing native dependencies, create and install a new Android/iOS development or EAS build before testing that feature on device.
 
-- [Expo documentation](https://docs.expo.dev/): Learn fundamentals, or go into advanced topics with our [guides](https://docs.expo.dev/guides).
-- [Learn Expo tutorial](https://docs.expo.dev/tutorial/introduction/): Follow a step-by-step tutorial where you'll create a project that runs on Android, iOS, and the web.
+## Project structure
 
-## Join the community
+```text
+app/
+  _layout.tsx                    # Expo Router stack
+  index.tsx                      # Game-library home screen
+  games/
+    music-math.tsx
+    interval-math.tsx
+    interval-ear-trainer.tsx
+lib/
+  audio/
+    tone.ts                      # Local synthesized WAV tone generation
+  music/
+    notes.ts                     # Note spelling and pitch-class utilities
+    intervals.ts                 # Interval definitions
+    music-math.ts                # Music Math question generation
+    interval-math.ts             # Interval Math question generation
+    interval-ear-trainer.ts      # Ear-training question generation
+  storage/
+    *.ts                         # AsyncStorage-backed settings and practice history
+```
 
-Join our community of developers creating universal apps.
+## Adding a game
 
-- [Expo on GitHub](https://github.com/expo/expo): View our open source platform and contribute.
-- [Discord community](https://chat.expo.dev): Chat with Expo users and ask questions.
+Add a route under `app/games/`, keep theory/question generation in `lib/music/`, and add a card to `app/index.tsx`. Persist game-specific settings and practice history through a focused module in `lib/storage/` so the local implementation can later be replaced with server syncing.
