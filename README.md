@@ -19,6 +19,7 @@
 - **Chord Ear** — hear a root-position chord and identify its quality. Triads and seventh chords are configurable and enabled by default.
 - **Note Reading** — identify notes displayed on treble or bass staff. Both clefs are configurable and enabled by default.
 - **Progression Ear** — hear and identify common major-key chord progressions, including I–V–vi–IV.
+- **Circle of Fifths** — quick drills on adjacent keys, key-signature accidentals, and dominant-to-tonic chord movement.
 
 Practice attempts are saved locally on the device. Each record includes its timestamp, module, question, selected answer, correct answer, and result. Music Math and Interval Ear settings are also persisted locally.
 
@@ -56,6 +57,7 @@ app/
     chord-ear-trainer.tsx
     note-reading.tsx
     chord-progression-ear.tsx
+    circle-of-fifths.tsx
 lib/
   audio/
     tone.ts                      # Local synthesized WAV tone generation
@@ -71,6 +73,7 @@ lib/
     chord-ear-trainer.ts         # Chord Ear question generation
     note-reading.ts              # Staff-note question generation
     chord-progressions.ts        # Common progression definitions
+    circle-of-fifths.ts           # Circle/key-signature drill generation
   storage/
     *.ts                         # AsyncStorage-backed settings and practice history
 ```
