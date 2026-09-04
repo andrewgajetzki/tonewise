@@ -57,6 +57,12 @@ export default function RootLayout() {
                     headerBackTitle: 'Games',
                 }}
             />
+            <Stack.Screen
+                name="games/chord-builder"
+                options={{
+                    headerBackTitle: 'Games',
+                }}
+            />
         </Stack>
     );
 }

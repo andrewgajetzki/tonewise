@@ -20,7 +20,7 @@ export default function HomeScreen() {
 
         <View style={styles.sectionHeader}>
           <Text style={styles.sectionTitle}>Choose a game</Text>
-          <Text style={styles.gameCount}>8 games</Text>
+          <Text style={styles.gameCount}>9 games</Text>
         </View>
 
         <View style={styles.grid}>
@@ -97,6 +97,15 @@ export default function HomeScreen() {
               <Text style={styles.gameDescription}>Keys, accidentals, and chord movement</Text>
             </Pressable>
           </Link>
+          <Link href={'/games/chord-builder' as any} asChild>
+            <Pressable style={({ pressed }) => [styles.gameCard, pressed && styles.gameCardPressed]}>
+              <View style={[styles.iconCircle, styles.builderIconCircle]}>
+                <Ionicons name="construct" size={25} color="#17142F" />
+              </View>
+              <Text style={styles.gameTitle}>Chord Builder</Text>
+              <Text style={styles.gameDescription}>Build chords from their notes</Text>
+            </Pressable>
+          </Link>
         </View>
       </ScrollView>
     </SafeAreaView>
@@ -133,6 +142,7 @@ const styles = StyleSheet.create({
   noteReadingIconCircle: { backgroundColor: '#FFD370' },
   progressionIconCircle: { backgroundColor: '#89DFFF' },
   circleIconCircle: { backgroundColor: '#FFA7DD' },
+  builderIconCircle: { backgroundColor: '#FFD370' },
   gameTitle: { color: '#FFFFFF', fontSize: 15, fontWeight: '800', letterSpacing: -0.2 },
   gameDescription: { color: '#BDB9D4', fontSize: 11, lineHeight: 15, marginTop: 5 },
 });
